@@ -1,0 +1,27 @@
+PASS valid RECT fixture and all 28 truncations
+PASS caller workspace: null, short, dirty, reused, canaries, no callback on failure
+PASS seven malformed header/op cases
+PASS engine callback and lower-region-only output (10,112 pixels; top 6,272 unchanged)
+PASS engine failure leaves stock preview unchanged
+PASS invalid live data and invalid file never reach engine
+PASS 100,000 random byte inputs (all rejected)
+PASS 12 independently constructed opcode fixtures with valid resource references
+PASS 24 targeted malformed resource, enum and branch tests
+PASS nested conditional skips to shared opcode boundary
+PASS 50,000 structured mutations completed (4807 structurally accepted, not a renderer-safety claim)
+ifc1_bridge.c:39:ifc1_preflight_ws	56	static
+ifc1_bridge.c:22:font	72	static
+ifc1_bridge.c:87:ifc1_preview_ws	48	static
+out/stack/ifc1_bridge.o:	file format elf32-littlearm
+00000000 l    df *ABS*	00000000 ifc1_bridge.c
+00000000 l     O .rodata	0000000d ifc1_preflight_ws.sizes
+00000000 g     F .text	0000042a ifc1_preflight_ws
+0000050e g     F .text	000000ea ifc1_preview_ws
+
+Previous v0.6 individual stack frames (same compiler options):
+work_v06/ifc1_bridge.c:40:ifc1_preflight	2104	static
+work_v06/ifc1_bridge.c:22:font	72	static
+work_v06/ifc1_bridge.c:87:ifc1_preview	48	static
+
+PASS v0.7 YAML parsed; manually triggered, standard Ubuntu, contents read-only
+BLOCKED actual upstream Rust integration: rustc absent and DNS unavailable. No remote workflow run.

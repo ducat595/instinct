@@ -1,0 +1,7 @@
+/out/
+/upstream/
+/__pycache__/
+*.gcd
+*.GCD
+*.bin
+*.zip

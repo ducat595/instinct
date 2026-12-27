@@ -1,0 +1,22 @@
+name: IFC1 host integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check host tools
+        run: |
+          rustc --version
+          python3 --version
+          clang --version
+      - name: Validate C interface
+        run: sh test_host.sh
+      - name: Compare pinned upstream Rust and Python renderers
+        run: python3 -u test_upstream.py
