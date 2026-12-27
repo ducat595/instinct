@@ -1,0 +1,24 @@
+name: ARM research build (no firmware)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'arm/**'
+      - '.github/workflows/arm-research.yml'
+permissions:
+  contents: read
+jobs:
+  cross-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify host workspace and upstream samples
+        run: python3 -u arm/test_workspace.py
+      - name: Install Cortex-M4 Rust target
+        run: rustup target add thumbv7em-none-eabi
+      - name: Synthetic link and memory accounting
+        run: sh arm/build.sh
