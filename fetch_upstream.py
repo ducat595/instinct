@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Download exact public upstream blobs, never device data. Verify Git object SHA-1."""
-import hashlib, pathlib, urllib.request
+import hashlib, pathlib, urllib.request, urllib.error, time
 COMMIT='2739d44349abfc0db0647628b46128b7d550dcec'
 FILES={
  'payload/src/face.rs':'0c594cc92e812e86957ea5d1fb1dd225d51bc15d',
@@ -24,7 +24,15 @@ def main():
   if p.exists(): data=p.read_bytes()
   else:
    req=urllib.request.Request(f'https://raw.githubusercontent.com/mil-orb/OpenInstinct/{COMMIT}/{name}',headers={'User-Agent':'Instinct-APAC-offline-test'})
-   with urllib.request.urlopen(req,timeout=15) as r: data=r.read(1024*1024+1)
+   for attempt in range(4):
+    try:
+     with urllib.request.urlopen(req,timeout=15) as r: data=r.read(1024*1024+1)
+     break
+    except (urllib.error.URLError,TimeoutError) as exc:
+     if isinstance(exc,urllib.error.HTTPError) and exc.code not in (408,429,500,502,503,504):raise
+     if attempt==3:raise
+     print(f'Transient download failure for {name}: {exc}; retry {attempt+1}/3',flush=True)
+     time.sleep(2**(attempt+1))
   if len(data)>1024*1024 or not verify(data,sha): raise ValueError(f'upstream hash mismatch: {name}')
   p.write_bytes(data);print(f'PASS upstream blob {p.name}')
 if __name__=='__main__': main()

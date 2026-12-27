@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'arm/**'
+      - 'fetch_upstream.py'
       - '.github/workflows/arm-research.yml'
 permissions:
   contents: read
