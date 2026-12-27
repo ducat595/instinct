@@ -11,7 +11,16 @@ for src in face.c ifc1_bridge.c arm/prepare.c arm/memory.c; do
   clang --target=arm-none-eabi -mcpu=cortex-m4 -mthumb -Os -ffreestanding -fno-builtin \
     -ffunction-sections -fdata-sections -fstack-usage -DIFC1_NO_STACK_WRAPPERS -c "$src" -o "$obj"
 done
-ld.lld -T arm/probe.ld --gc-sections --no-undefined \
+# The runner may not ship standalone ld.lld; rustup provides its own LLD.
+if command -v ld.lld >/dev/null 2>&1; then
+  set -- ld.lld
+else
+  host="$(rustc -vV | sed -n 's/^host: //p')"
+  linker="$(rustc --print sysroot)/lib/rustlib/$host/bin/rust-lld"
+  test -x "$linker"
+  set -- "$linker" -flavor gnu
+fi
+"$@" -T arm/probe.ld --gc-sections --no-undefined \
   -Map=out/arm/probe.map -o out/arm/probe.elf out/arm/face.o out/arm/ifc1_bridge.o \
   out/arm/prepare.o out/arm/memory.o out/arm/libresearch.a
 readelf -h out/arm/probe.elf
