@@ -1,8 +1,8 @@
 /* Artificial addresses for size/link analysis ONLY. Never Garmin addresses. */
-ENTRY(arm_research_prepare)
+ENTRY(apac_face_cycle)
 SECTIONS {
  . = 0x01000000;
- .text : { *(.text .text.*) }
+ .text : { KEEP(*(.text.apac_blit_stock_inset)) *(.text .text.*) }
  .rodata : { *(.rodata .rodata.*) }
  .apac_layout : { KEEP(*(.apac_layout)) }
  .ARM.extab : { *(.ARM.extab* .gnu.linkonce.armextab.*) }

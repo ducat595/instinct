@@ -19,6 +19,8 @@ jobs:
           persist-credentials: false
       - name: Verify host workspace and upstream samples
         run: python3 -u arm/test_workspace.py
+      - name: Test lifecycle and simulated crash guard
+        run: python3 -u arm/test_lifecycle.py
       - name: Install Cortex-M4 Rust target
         run: rustup target add thumbv7em-none-eabi
       - name: Synthetic link and memory accounting
