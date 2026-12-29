@@ -29,3 +29,5 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check unicorn==2.1.4
       - name: Execute linked Thumb code with Cortex-M4 CPU model
         run: python3 -u arm/test_thumb.py
+      - name: Relink and execute in bounded APAC candidate address window
+        run: sh arm/relink_candidate.sh

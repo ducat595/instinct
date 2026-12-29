@@ -10,7 +10,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'upstream'))
 import facekit as fk
 
-CODE=0x01000000; STOP=CODE+0xff000
+CODE=int(sys.argv[1],0) if len(sys.argv)>1 else 0x01000000
+assert CODE in (0x01000000,0x000f2000)
+WINDOW=0x4000; STOP=CODE+WINDOW
 FILE=0x20000000; DATA=0x20010000; PIX=0x20012000
 GATE=0x20014000; WORK=0x20016000; STACK=0x21000000; SP=STACK+0xff00
 REGS=[UC_ARM_REG_R4,UC_ARM_REG_R5,UC_ARM_REG_R6,UC_ARM_REG_R7,UC_ARM_REG_R8,UC_ARM_REG_R9,UC_ARM_REG_R10,UC_ARM_REG_R11]
@@ -55,9 +57,10 @@ def run(mapped,syms,layout,file,h,m,bat,case='normal'):
     assert work<4096 and WORK%alignment==0
     u=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
     u.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M4)
-    u.mem_map(CODE,0x100000)
+    u.mem_map(CODE,WINDOW)
+    u.mem_map(STOP,0x1000,UC_PROT_READ|UC_PROT_EXEC)
     for a,d in mapped:u.mem_write(a,d)
-    u.mem_protect(CODE,0x100000,UC_PROT_READ|UC_PROT_EXEC)
+    u.mem_protect(CODE,WINDOW,UC_PROT_READ|UC_PROT_EXEC)
     u.mem_map(FILE,0x8000)
     u.mem_write(FILE,file)
     u.mem_protect(FILE,0x8000,UC_PROT_READ)
@@ -100,6 +103,7 @@ def run(mapped,syms,layout,file,h,m,bat,case='normal'):
 
 def main():
     mapped,syms,layout=parse_elf(ROOT/'out/arm/probe.elf')
+    print(f'Research-only code window {CODE:#010x}..{STOP:#010x}; allocated span {max(a+len(d) for a,d in mapped)-CODE} bytes')
     cases=0;high=0
     for p in sorted((ROOT/'upstream').glob('*.FACE')):
         b=p.read_bytes()

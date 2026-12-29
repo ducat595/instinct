@@ -1,0 +1,9 @@
+APAC 19.01 SHA256 and integrity PASS
+APAC FF tail 59352 B; candidate 0xf2000..0xf6000 exclusive 16384 B all FF
+BL/B.W-like patterns 1; aligned candidate words 25; whole-tail words 516
+branch-like 0xd252c -> 0xf5330: LLVM confirms second halfword of LDR.W PC at 0xd252a
+raw word histogram {997000:1,998426:1,999999:2,1000000:19,1000003:2}
+LDR at 0xa81c and STR at 0xa832 confirm one scalar use of 1000000
+WW19.01 SHA256 and integrity PASS; FF tail 48511 B; comparison window patterns 1 / words 19
+WW19.10 SHA256 and integrity PASS; FF tail 48694 B; comparison window patterns 1 / words 19
+PASS original APAC file unchanged; no output firmware
