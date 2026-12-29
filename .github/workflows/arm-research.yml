@@ -25,3 +25,7 @@ jobs:
         run: rustup target add thumbv7em-none-eabi
       - name: Synthetic link and memory accounting
         run: sh arm/build.sh
+      - name: Install pinned CPU emulator
+        run: python3 -m pip install --disable-pip-version-check unicorn==2.1.4
+      - name: Execute linked Thumb code with Cortex-M4 CPU model
+        run: python3 -u arm/test_thumb.py
