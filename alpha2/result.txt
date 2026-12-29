@@ -1,0 +1,7 @@
+PASS untouched APAC container rebuild is byte-identical (including all checksums)
+PASS RAM-only routing rehearsal: 28 image bytes, 28 container bytes differ (including integrity fields)
+PASS all non-main records, identity, version, force flag and region layout unchanged (except rectifier bytes)
+Integrity SHA1 field changed bytes: 20; rectifiers changed: 0
+PASS corrupted rectifier and main payload rejected
+PASS reversal plus integrity repair returns exact official GCD SHA-256
+STOP: no file emitted; no version/force change. Acceptance, executable area and independent hardware recovery remain unverified.
