@@ -1,0 +1,11 @@
+PASS exact size, Garmin MD5, SHA-256, TLV layout and rectifiers
+records: 7
+rectifiers: 4
+image_bytes: 449380
+candidate_offset: 64
+sd_id: 332
+version: 5.0.1
+fwid: 0xa2
+sd_size: 184320
+PASS two altered input cases rejected; source unchanged
+No output firmware or device access. Radio stack capability is not host API accessibility.
