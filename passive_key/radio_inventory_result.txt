@@ -1,0 +1,16 @@
+Radio GUP3127.GCD in supplied WW archive: False
+APAC19.01 SHA-256 PASS, main component headers 0x2bd
+  31-record log table 0x820d7 SHA256 0949802251afb7ce9f71a98dec27a9bd6db55219dd73afa9e96a81de8062f666
+  GUP3127.GCD 0x1020d6b4 aligned literal candidates 0x10169efc
+  BLE/ANT/SNS 0x101e0aac aligned literal candidates 0x1010b968
+WW19.01 SHA-256 PASS, main component headers 0x2bd
+  31-record log table 0x876c1 SHA256 0949802251afb7ce9f71a98dec27a9bd6db55219dd73afa9e96a81de8062f666
+  GUP3127.GCD 0x1023a35e aligned literal candidates 0x10160510
+  BLE/ANT/SNS 0x101cb2e0 aligned literal candidates 0x10103ee8
+WW19.10 SHA-256 PASS, main component headers 0x505,0x2bd
+  31-record log table 0x876c1 SHA256 0949802251afb7ce9f71a98dec27a9bd6db55219dd73afa9e96a81de8062f666
+  GUP3127.GCD 0x1023a36e aligned literal candidates 0x10160520
+  BLE/ANT/SNS 0x101cb2f0 aligned literal candidates 0x10103ef8
+APAC vs WW19.01 identical log records 31/31
+APAC vs WW19.10 identical log records 31/31
+PASS no source change. Log equivalence is NOT ABI or idle BLE support evidence.
