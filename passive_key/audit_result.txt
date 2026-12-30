@@ -1,0 +1,19 @@
+PASS exact APAC 3273/19.01, integrity, 4 container rectifiers
+Declared component types: 0x2bd
+0x000820d7 log tag d11010 BTM Init Status: 0x%X
+0x0008213e log tag d21212 Init GAP Status: 0x%X
+0x000821a5 log tag d31313 Init Services Status: 0x%X
+0x0008220c log tag d41010 BTM Connection Status: 0x%X
+0x00082273 log tag d41111 BTM Connection Handle: %D
+0x000822da log tag d61010 Queue Processing Message ID: 0x%X
+0x000829b1 log tag dc1010 Process BLE Event (event type): 0x%X
+0x00082a18 log tag dc1111 Process BLE Event (EVT ID): %D
+0x00082a7f log tag dc1212 Process BLE Event (event cmd): 0x%X
+0x00082ae6 log tag dc1313 Process BLE Event (CHAR UUID): %D
+0x00082b4d log tag dc1414 Fit Link Callback (write event): %D:%D
+0x00082bb4 log tag dc1515 Fit Link Callback (ntfctn enabled): 0x%X
+0x00082e0b string BLE Radio Power
+0x00082e72 string BLE Radio NRF Error
+0x00082ed9 string BLE Radio Line
+PASS source unchanged; no device I/O
+Evidence only: log records are not callable BLE APIs or proof of generic GATT access.
