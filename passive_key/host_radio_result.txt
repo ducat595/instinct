@@ -1,0 +1,15 @@
+PASS both exact input SHA-256 and GCD container integrity
+scan_start: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+scan_stop: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+connect: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+primary_service_discover: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+characteristic_discover: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+descriptor_discover: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+read: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+write: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+hv_confirm: PASS host request selector/family + common send; radio table/handler/SVC/callback edges
+PASS 4 radio outbound families + corresponding host dispatch range and two caller edges
+Return-path candidate only: dynamic callback registration, event payload and delivery not proven.
+PASS two deliberately altered source files rejected
+PASS 9/9 cross-image static chains; source files unchanged
+No runtime transport or vehicle test; no firmware generated.
