@@ -1,0 +1,12 @@
+PASS exact Sensor Hub input, container integrity and candidate application vector
+scan_start: veneer 1, BL-like references 2
+scan_stop: veneer 1, BL-like references 2
+connect: veneer 1, BL-like references 2
+primary_service_discover: veneer 1, BL-like references 1
+characteristic_discover: veneer 1, BL-like references 1
+descriptor_discover: veneer 1, BL-like references 1
+read: veneer 1, BL-like references 1
+write: veneer 1, BL-like references 1
+hv_confirm: veneer 1, BL-like references 1
+PASS source unchanged; no output firmware
+Candidate names and counts are static evidence only; not a proven host API or runtime path.
